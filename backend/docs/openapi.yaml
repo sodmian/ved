@@ -1,0 +1,187 @@
+openapi: 3.1.0
+info:
+  title: ERP VedAgent
+  description: ''
+  version: 1.0.0
+tags: []
+paths:
+  /dialog/v1:
+    get:
+      summary: Получить диалог по имени и идентификатору топика
+      deprecated: false
+      description: Получить диалог по имени и идентификатору топика в формате JSON.
+      tags: []
+      parameters:
+        - name: topic_name
+          in: query
+          description: Имя топика
+          required: true
+          schema:
+            type: string
+        - name: topic_id
+          in: query
+          description: ID топика (диалога)
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Диалог
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        '401':
+          description: Пользователь не авторизован
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+        '403':
+          description: Доступ запрещен
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+        '404':
+          description: Диалог не найден
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+      security:
+        - bearer: []
+  /dialog/v1/create:
+    post:
+      summary: Создание записи
+      deprecated: false
+      description: ''
+      tags: []
+      parameters: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                topic_name:
+                  type: string
+                topic_id:
+                  type: integer
+                message:
+                  type: string
+      responses:
+        '201':
+          description: Запись успешно создана
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  topic_name:
+                    type: string
+                  topic_id:
+                    type: integer
+                  message:
+                    type: string
+                  created_at:
+                    type: string
+                  updated_at:
+                    type: string
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      full_name:
+                        type: string
+                      short_name:
+                        type: string
+                    required:
+                      - id
+                      - full_name
+                      - short_name
+                required:
+                  - id
+                  - topic_name
+                  - topic_id
+                  - message
+                  - user
+                  - created_at
+                  - updated_at
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+      security:
+        - bearer: []
+  /dialog/v1/delete:
+    post:
+      summary: Удаление сообщения
+      deprecated: false
+      description: ''
+      tags: []
+      parameters: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                dialog_id:
+                  type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+        '404':
+          description: Record Not Found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+      security:
+        - bearer: []
+components:
+  schemas: {}
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers: []

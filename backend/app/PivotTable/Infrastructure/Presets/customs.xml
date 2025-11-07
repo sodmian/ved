@@ -1,0 +1,122 @@
+<?xml version='1.0' standalone='yes'?>
+<preset description="Таможня">
+    <table name="view_custom_pivot"/>
+    <fields>
+        <field name="custom_status_grouped" description="Гр. статус ДТ">
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="spec_status_groupes" description="Гр. статус спец">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="custom_DT_date" description="Дата выпуска ДТ">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="custom_DO_date" description="Дата ДО">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="TF_custom_DO_date" description="Дата ДО (Есть/Нет)">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="TF_custom_DT_date" description="Дата ДТ (Есть/Нет)">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="days_to_custom_route_arrive" description="Дней до прибытия в ПТО">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="days_from_DO_date" description="Дней с ДО">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="custom_route_arrive_date" description="ДП в ПТО">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="custom_id" description="Идентификатор ТО">
+            <exclude from="filters"/>
+            <exclude from="columns"/>
+            <exclude from="rows"/>
+            <select in="values" function="count" distinct="true" />
+            <bind>
+                <route name="customs/clearance" />
+            </bind>
+        </field>
+        <field name="custom_client" description="Клиент">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="spec_manager" description="Менеджер ОВЭД">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="custom_workstatus_date" description="Отчет. Дата статуса ДТ">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="complexity" description="Сложность ДТ">
+            <exclude from="filters"/>
+            <exclude from="columns"/>
+            <exclude from="rows"/>
+            <select in="values" function="sum" />
+        </field>
+        <field name="custom_manager_TO" description="Специалист ТО">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="custom_status" description="Статус ДТ">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="custom_goods_name" description="Товары">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="spec_serv_TO_uved_text" description="Уведомление ТО">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="R15_text" description="R15 вып./не вып.">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="TF_R15" description="R15 наруш. (передача комм. в ОТО)">
+            <exclude from="filters"/>
+            <exclude from="columns"/>
+            <exclude from="rows"/>
+            <select in="values" function="sum" />
+        </field>
+        <field name="R2_text" description="R2 вып./не вып.">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="TF_R2" description="R2 наруш. (передача ДТ декл.)">
+            <exclude from="filters"/>
+            <exclude from="columns"/>
+            <exclude from="rows"/>
+            <select in="values" function="sum" />
+        </field>
+    </fields>
+</preset>

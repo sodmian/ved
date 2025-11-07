@@ -1,0 +1,61 @@
+<?xml version='1.0' standalone='yes'?>
+<preset description="Страхование">
+    <table name="view_insurance_pivot"/>
+    <fields>
+        <field name="insurance_status_groupes" description="Спецификация. Гр. статус">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="TF_departure_date" description="Спецификация. Дата отправки (Есть/Нет)">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="insur_date_cargo_to_client" description="Спецификация. Дата передачи груза">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="filters"/>
+        </field>
+        <field name="spec_is_main" description="Спецификация. Основная/Дополнительная">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="filters"/>
+        </field>
+        <field name="TF_assembly" description="Спецификация. Сборка (Да/Нет)">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="Sign_on_insurance" description="Спецификация. Страхование (Есть/Нет)">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="insurance_status" description="Страховка. Статус">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="TF_goods_sample" description="Товар. Образец (Да/Нет)">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="filters"/>
+        </field>
+        <field name="spec_name" description="Спецификация. ИД">
+            <exclude from="filters"/>
+            <exclude from="columns"/>
+            <exclude from="rows"/>
+            <select in="values" function="count" distinct="true" />
+        </field>
+        <field name="insur_id" description="Страховки. ИД">
+            <exclude from="filters"/>
+            <exclude from="columns"/>
+            <exclude from="rows"/>
+            <select in="values" function="count" />
+            <bind>
+                <route name="insurance" />
+            </bind>
+        </field>
+    </fields>
+</preset>

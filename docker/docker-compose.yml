@@ -1,0 +1,69 @@
+version: "3.9"
+services:
+  db:
+    image: ${DOCKER_DB_SERVICE_IMAGE}
+    container_name: ${DOCKER_DB_SERVICE}
+    restart: always
+    ports:
+      - ${DB_PORT}:${DB_PORT}
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD}
+    command: --max_allowed_packet=32505856
+
+  frontend:
+    image: ${DOCKER_FRONTEND_SERVICE_IMAGE}
+    container_name: ${DOCKER_FRONTEND_SERVICE}
+    restart: unless-stopped
+    hostname: ${FRONTEND_HOST}
+    ports:
+      - ${FRONTEND_PORT}:${FRONTEND_PORT}
+    volumes:
+      - ./../${DOCKER_FRONTEND_SERVICE}:/app
+    working_dir: /app
+    depends_on:
+      - db
+      - backend
+    command: npm run serve
+
+  backend:
+    build:
+      context: ${DOCKER_BACKEND_SERVICE}
+      args:
+        IMAGE: ${DOCKER_BACKEND_SERVICE_IMAGE}
+    container_name:  ${DOCKER_BACKEND_SERVICE}
+    restart: unless-stopped
+    hostname: ${BACKEND_HOST}
+    ports:
+      - ${BACKEND_PORT}:${BACKEND_PORT}
+    volumes:
+      - ./../${DOCKER_BACKEND_SERVICE}:/app
+    depends_on:
+      - db
+    command: php artisan serve --host=0.0.0.0
+
+  erp:
+    build:
+      context: ${DOCKER_ERP_SERVICE}
+      args:
+        IMAGE: ${DOCKER_ERP_SERVICE_IMAGE}
+    container_name: ${DOCKER_ERP_SERVICE}
+    restart: unless-stopped
+    hostname: ${ERP_HOST}
+    expose:
+      - 9000
+    volumes:
+      - ./../${DOCKER_ERP_SERVICE}:/app
+    depends_on:
+      - db
+
+  nginx:
+    image: ${DOCKER_NGINX_SERVICE_IMAGE}
+    container_name: ${DOCKER_NGINX_SERVICE}
+    restart: unless-stopped
+    ports:
+      - ${ERP_PORT}:80
+    volumes:
+      - ./${DOCKER_ERP_SERVICE}/nginx.docker.conf:/etc/nginx/conf.d/default.conf
+      - ./../${DOCKER_ERP_SERVICE}:/app
+    depends_on:
+      - erp

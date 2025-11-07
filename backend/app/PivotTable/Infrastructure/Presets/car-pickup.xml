@@ -1,0 +1,69 @@
+<?xml version='1.0' standalone='yes'?>
+<preset description="Автовывоз">
+    <table name="view_carpickup_pivot"/>
+    <fields>
+        <field name="route_id" description="Автовывоз">
+            <exclude from="filters"/>
+            <exclude from="columns"/>
+            <exclude from="rows"/>
+            <select in="values" function="count" distinct="true" />
+            <bind>
+                <route name="car-pickup" />
+            </bind>
+        </field>
+        <field name="cargo_custom_type" description="ВТТ/ГТД">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="parent_route_arrive_city" description="Город прибытия (пред.)">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="custom_status_groups" description="Группа ДТ">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="parent_route_arrive_in_days" description="Дней до прибытия (пред.)">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="parent_route_id" description="Слежение ЖД">
+            <exclude from="filters"/>
+            <exclude from="columns"/>
+            <exclude from="rows"/>
+            <select in="values" function="count" distinct="true" />
+            <bind>
+                <route name="car-pickup/railway-tracking" />
+            </bind>
+        </field>
+        <field name="carpickup_spec_cheked_txt" description="Соглас. в РП">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="parent_route_arrive_point" description="Станция/Порт прибытия (пред.)">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="carpickup_status" description="Статус автовывоза">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="route_status" description="Статус маршрута">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="parent_route_status" description="Статус маршрута (пред.)">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+    </fields>
+</preset>

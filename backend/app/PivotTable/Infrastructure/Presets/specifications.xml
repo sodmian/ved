@@ -1,0 +1,118 @@
+<?xml version='1.0' standalone='yes'?>
+<preset description="Спецификации">
+    <table name="pivot_specifications_view"/>
+    <fields>
+        <field name="spec_cargo_to_client_date" description="Груз. Дата передачи">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="cargo_produce_date" description="Груз. Дата готовности">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="dog_name" description="Договор">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+        </field>
+        <field name="client_name" description="Клиент">
+            <select in="values" function="count" distinct="true" />
+        </field>
+        <field name="ktk_num" description="КТК. Номер">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+        </field>
+        <field name="manager" description="Менеджер">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+            <json key="%id%" value="%lastname% %firstname%"/>
+        </field>
+        <field name="route_date_departure" description="Маршрут. Дата отправления">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+        </field>
+        <field name="route_date_arrival" description="Маршрут. Дата прибытия">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+        </field>
+        <field name="shipment_status" description="Маршрут. Статус">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="route_type" description="Маршрут. Тип">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+        </field>
+        <field name="route_departure_min_date" description="Маршрут (первичный). Дата отправления">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="spec_clean_groupes" description="Причины чистки">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="spec_id" description="Спец">
+            <exclude from="filters"/>
+            <exclude from="columns"/>
+            <exclude from="rows"/>
+            <select in="values" function="count" distinct="true" />
+            <bind>
+                <route name="order" />
+            </bind>
+        </field>
+        <field name="spec_status_groupes" description="Спецификация. Групповой статус">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="spec_date" description="Спецификация. Дата">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="spec_close_date" description="Спецификация. Дата закрытия">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="TF_spec_date_comment_TO" description="Спецификация. Комментарий ТО (Есть/Нет)">
+            <select in="rows"/>
+            <exclude from="columns"/>
+            <exclude from="values"/>
+        </field>
+        <field name="spec_num" description="Спецификация. Номер">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+        </field>
+        <field name="spec_is_main" description="Спецификация. Основная/Дополнительная">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="spec_status" description="Спецификация. Статус">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="custom_route_departure_min_date" description="ТО. Дата прибытия">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="comment_TO_date" description="ТО. Дата готовности комментарий">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+        <field name="days_to_custom_arrive" description="ТО. Дней до прибытия">
+            <exclude from="columns"/>
+            <exclude from="values"/>
+            <select in="rows"/>
+        </field>
+    </fields>
+</preset>

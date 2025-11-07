@@ -1,0 +1,27 @@
+#!/bin/bash
+set -e
+
+# Env
+. ./docker/.env
+
+# Sources
+for source in ./docker/shell_scripts/*.sh; do
+  # shellcheck source=./docker/shell_scripts/*.sh
+  . "${source}"
+done
+
+# Welcome message
+show_welcome_msg
+
+# Menu
+show_loading_msg &
+
+get_menu_options \
+  "$(get_num_of_existing_projects)" \
+  "$(get_num_of_docker_containers)" \
+  "$(get_num_of_docker_containers_created)" \
+  "$(get_num_of_docker_containers_running)"
+
+remove_loading_msg
+
+show_menu
